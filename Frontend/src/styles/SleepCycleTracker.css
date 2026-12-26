@@ -1,0 +1,328 @@
+/* ==========================================================================
+   Sleep Cycle Tracker Modal
+   ========================================================================== */
+
+.sleep_overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--bg-overlay);
+  backdrop-filter: blur(8px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: var(--space-4);
+  z-index: 1000;
+  animation: lsFadeIn 180ms ease;
+}
+
+.sleep_modal {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6);
+  width: 100%;
+  max-width: 480px;
+  max-height: 90dvh;
+  overflow-y: auto;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  animation: lsModalIn var(--dur-modal) var(--ease-out);
+}
+
+.sleep_header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.sleep_header_left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.sleep_icon_tile {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  background: var(--pillar-health-soft);
+  color: var(--pillar-health);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.sleep_header h3 {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.2rem;
+}
+
+.sleep_score_badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--pillar-health);
+}
+
+.sleep_icon_close {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .sleep_icon_close:hover {
+    background: var(--bg-elevated);
+    color: var(--text-primary);
+  }
+}
+
+/* ================= FORM ================= */
+.sleep_form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.sleep_field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.sleep_field label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.sleep_field input {
+  width: 100%;
+  min-height: 42px;
+  padding: 0.55rem 0.75rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-default);
+  color: var(--text-primary);
+  font-size: 0.92rem;
+}
+
+.sleep_save_btn {
+  grid-column: 1 / -1;
+  min-height: 44px;
+  padding: 0.65rem 1rem;
+  border-radius: var(--radius-pill);
+  background: var(--cta-gradient);
+  color: var(--cta-text);
+  border: 1px solid var(--cta-border);
+  font-weight: 700;
+  font-size: 0.9rem;
+  transition: transform var(--dur-press) var(--ease-out), opacity var(--dur-fast) ease;
+}
+
+.sleep_save_btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.sleep_save_btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ================= STATS STRIP ================= */
+.sleep_stats_strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.sleep_stat_box {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 0.7rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.sleep_stat_label {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.sleep_stat_val {
+  font-size: 1.15rem;
+  color: var(--text-primary);
+}
+
+.sleep_empty {
+  text-align: center;
+  padding: var(--space-5);
+  background: var(--bg-elevated);
+  border: 1px dashed var(--border-default);
+  border-radius: var(--radius-md);
+  color: var(--text-muted);
+  font-size: 0.88rem;
+}
+
+/* ================= CHART ================= */
+.sleep_chart_card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.sleep_chart_head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.sleep_chart_hint {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.sleep_week {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(36px, 1fr));
+  gap: var(--space-2);
+  align-items: end;
+}
+
+.sleep_day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.sleep_day_hours {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.sleep_bar_track {
+  width: 20px;
+  height: 110px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-subtle);
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+.sleep_bar_track::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 66.6%;
+  height: 1px;
+  border-top: 1px dashed var(--border-strong);
+  z-index: 1;
+}
+
+.sleep_bar {
+  width: 100%;
+  border-radius: var(--radius-pill);
+  transition: height 320ms var(--ease-out);
+}
+
+.sleep_bar.optimal {
+  background: var(--pillar-health);
+}
+
+.sleep_bar.low {
+  background: var(--status-warning);
+}
+
+.sleep_day_date {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+/* ================= FOOTER ================= */
+.sleep_footer {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.sleep_close {
+  min-height: 40px;
+  padding: 0.5rem 1.1rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-default);
+  color: var(--text-primary);
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: transform var(--dur-press) var(--ease-out),
+    background-color var(--dur-fast) ease;
+}
+
+.sleep_close:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .sleep_close:hover {
+    background: var(--bg-subtle);
+  }
+}
+
+@media (max-width: 560px) {
+  .sleep_overlay {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  .sleep_modal {
+    border-radius: 24px 24px 0 0;
+    padding: 1.3rem 1.15rem calc(1.35rem + env(safe-area-inset-bottom, 0px));
+    max-height: 90dvh;
+  }
+}
+
+@media (max-width: 420px) {
+  .sleep_form {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sleep_overlay,
+  .sleep_modal,
+  .sleep_bar {
+    animation: none;
+    transition: none;
+  }
+}

@@ -1,0 +1,60 @@
+# Full stack: docker compose up --build   (reads the single root .env)
+# Only mongo needs to be here for local dev with native services: docker compose up -d mongo
+# Container-to-container URLs below override the host-style ones in .env.
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    # host port is only for natively-run services; change MONGO_PORT in .env if 27017 is taken (e.g. a local mongod)
+    ports: ["127.0.0.1:${MONGO_PORT:-27017}:27017"]
+    volumes: [mongo_data:/data/db]
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  ml:
+    build: ./Models
+    restart: unless-stopped
+    ports: ["9000:9000"]
+    environment: { PORT: 9000 }
+    healthcheck: { interval: 10s, start_period: 20s } # test comes from the image
+
+  llm:
+    build: ./LLM
+    restart: unless-stopped
+    ports: ["8000:8000"]
+    env_file: .env
+    environment:
+      PORT: 8000
+      ALLOWED_ORIGINS: ${CORS_ORIGIN:-http://localhost:3000}
+
+  api:
+    build: ./Backend
+    restart: unless-stopped
+    ports: ["${API_PORT:-5000}:5000"]
+    env_file: .env
+    environment:
+      PORT: 5000
+      API_PORT: 5000
+      MONGO_URI: mongodb://mongo:27017/lifesync
+      ML_URL: http://ml:9000
+    healthcheck: { interval: 10s, start_period: 10s }
+    depends_on:
+      mongo: { condition: service_healthy }
+      ml: { condition: service_healthy }
+
+  web:
+    build:
+      context: ./Frontend
+      args:
+        REACT_APP_API_URL: ${REACT_APP_API_URL:-http://localhost:5000}
+        REACT_APP_LLM_URL: ${REACT_APP_LLM_URL:-http://localhost:8000}
+    restart: unless-stopped
+    ports: ["2999:80"]
+    depends_on:
+      api: { condition: service_healthy }
+
+volumes:
+  mongo_data:

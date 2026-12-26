@@ -1,0 +1,47 @@
+/* ==========================================================================
+   Dashboard App Shell Layout — Mobile-First Pastel Pop Seashell Canvas
+   ========================================================================== */
+
+.dashboard-layout {
+  display: flex;
+  min-height: 100dvh;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  overflow-x: clip;
+}
+
+.dashboard-main-content {
+  flex: 1;
+  min-width: 0;
+  margin-left: var(--sidebar-width);
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-canvas);
+  overflow-x: clip;
+}
+
+.dashboard-page-stage {
+  flex: 1;
+  width: 100%;
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  padding: 1.65rem 1.85rem 2.5rem;
+}
+
+@media (max-width: 959px) {
+  .dashboard-layout {
+    display: block;
+  }
+
+  .dashboard-main-content {
+    margin-left: 0;
+    width: 100%;
+    padding-top: calc(56px + env(safe-area-inset-top, 0px));
+    padding-bottom: calc(var(--mobile-nav-height) + env(safe-area-inset-bottom, 0px) + 14px);
+  }
+
+  .dashboard-page-stage {
+    padding: 0.95rem 0.95rem 1.25rem;
+  }
+}

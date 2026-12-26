@@ -1,0 +1,1214 @@
+/* ==========================================================================
+   Mind & Emotional Care Studio — Pastel Pop Illustrated Architecture + Modals
+   ========================================================================== */
+
+.mind_container {
+  width: 100%;
+  min-height: 100%;
+}
+
+.mind_main {
+  width: 100%;
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* ================= HEADER ================= */
+.mind_header_bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.mind_title_row {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.mind_pillar_badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.24rem 0.72rem;
+  border-radius: var(--radius-pill);
+  background: var(--pillar-mind-soft);
+  border: 1px solid var(--pillar-mind-border);
+  color: var(--pillar-mind);
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.mind_main_title {
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 3vw, 2.05rem);
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--text-primary);
+}
+
+.mind_subtitle {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  max-width: 68ch;
+}
+
+/* ================= SLIM INSTANT 4-7-8 BREATH PACER STRIP ================= */
+.mind_quick_pacer {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  padding: 1.05rem 1.3rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.mind_pacer_left {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  min-width: 0;
+}
+
+.mind_pacer_orb {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-pill);
+  background: var(--pillar-mind-soft);
+  border: 1px solid var(--pillar-mind-border);
+  color: var(--pillar-mind);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.mind_pacer_title {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.mind_pacer_sub {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 0.1rem;
+}
+
+.mind_pacer_right {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.mind_breath_phase {
+  padding: 0.3rem 0.78rem;
+  border-radius: var(--radius-pill);
+  background: var(--pillar-health-soft);
+  border: 1px solid var(--pillar-health-border);
+  color: var(--pillar-health);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.mind_grid_4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.mind_card_cta {
+  margin-top: auto;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--border-subtle);
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--pillar-mind);
+}
+
+/* Pastel Art Tones */
+.tone-blush {
+  background: var(--pastel-soft-blush);
+}
+
+.tone-beige {
+  background: var(--pastel-beige);
+}
+
+.tone-sky {
+  background: var(--pastel-sky-mist);
+}
+
+.tone-papaya {
+  background: var(--pastel-papaya);
+}
+
+.tone-cornsilk {
+  background: var(--bg-elevated);
+}
+
+.tone-alabaster {
+  background: var(--pastel-alabaster);
+}
+
+.tone-linen {
+  background: var(--bg-subtle);
+}
+
+/* ================= 9 ILLUSTRATED MODULES GRID ================= */
+.mind_section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.mind_section_head_row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.mind_section_title {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.mind_section_note {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-top: 0.1rem;
+}
+
+.mind_illustrated_grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.mind_ill_card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 20px;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--dur-fast) var(--ease-out), border-color var(--dur-fast) ease;
+}
+
+.mind_ill_card.is-selected {
+  border: 2px solid var(--pillar-mind);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .mind_ill_card:hover {
+    border-color: var(--pillar-mind);
+    transform: translateY(-2px);
+  }
+}
+
+.mind_ill_card_btn {
+  width: 100%;
+  height: 100%;
+  padding: 0.9rem;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.mind_ill_art {
+  width: 100%;
+  height: 102px;
+  border-radius: 14px;
+  border: 1px solid var(--border-subtle);
+  padding: 0.45rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.mind_ill_art img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.mind_ill_meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.3rem;
+}
+
+.mind_ill_title {
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.mind_ill_desc {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.mind_badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.mind_badge.feeds {
+  background: var(--pillar-mind-soft);
+  border: 1px solid var(--pillar-mind-border);
+  color: var(--pillar-mind);
+}
+
+.mind_badge.subtle {
+  background: var(--bg-elevated);
+  color: var(--text-muted);
+  border: 1px solid var(--border-subtle);
+}
+
+/* ================= INLINE PRIVATE SAVED-ONLY JOURNAL ================= */
+.mind_journal_split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.05rem;
+  align-items: start;
+}
+
+.mind_journal_card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  padding: 1.35rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.mind_journal_head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.mind_card_title {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.mind_saved_only_tag {
+  font-size: 0.73rem;
+  font-weight: 700;
+  color: var(--pillar-mind);
+}
+
+.mind_notes_count {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.mind_journal_textarea {
+  width: 100%;
+  padding: 0.8rem 0.95rem;
+  border-radius: 16px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.88rem;
+  color: var(--text-primary);
+  resize: none;
+}
+
+.mind_journal_textarea:focus {
+  border-color: var(--pillar-mind);
+}
+
+.mind_journal_footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.mind_mood_tags {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
+
+.mind_mood_chip {
+  padding: 0.28rem 0.65rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.74rem;
+  font-weight: 700;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+}
+
+.mind_mood_chip.is-active {
+  background: var(--pillar-mind-soft);
+  border-color: var(--pillar-mind-border);
+  color: var(--pillar-mind);
+}
+
+.mind_notes_list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.mind_note_item {
+  padding: 0.75rem 0.9rem;
+  border-radius: 16px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.mind_note_copy {
+  min-width: 0;
+}
+
+.mind_note_meta {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.mind_note_text {
+  font-size: 0.86rem;
+  color: var(--text-primary);
+  margin-top: 0.2rem;
+  word-break: break-word;
+}
+
+.mind_note_del {
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-pill);
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .mind_note_del:hover {
+    background: var(--pillar-mind-soft);
+    color: var(--pillar-mind);
+  }
+}
+
+/* ================= BUTTONS (USED IN MODALS) ================= */
+.mind_btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 40px;
+  padding: 0.5rem 1.1rem;
+  border-radius: var(--radius-pill);
+  font-weight: 700;
+  font-size: 0.86rem;
+  transition: transform var(--dur-press) var(--ease-out), background-color var(--dur-fast) ease;
+}
+
+.mind_btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.mind_btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.mind_btn.primary {
+  background: var(--cta-gradient);
+  color: var(--cta-text);
+  border: 1px solid var(--cta-border);
+}
+
+.mind_btn.secondary {
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  border: 1px solid var(--border-default);
+}
+
+.mind_btn.ghost {
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1px solid var(--border-subtle);
+}
+
+.mind_icon_tile {
+  width: 40px;
+  height: 40px;
+  border-radius: 13px;
+  background: var(--pillar-mind-soft);
+  border: 1px solid var(--pillar-mind-border);
+  color: var(--pillar-mind);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.mind_icon_tile.small {
+  width: 36px;
+  height: 36px;
+}
+
+/* ================= FAB & CHAT ================= */
+.mind_fab {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 54px;
+  height: 54px;
+  border-radius: var(--radius-pill);
+  background: var(--cta-gradient);
+  color: var(--cta-text);
+  border: 1px solid var(--cta-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-lg);
+  z-index: 900;
+}
+
+.mind_chat_panel {
+  position: fixed;
+  bottom: 88px;
+  right: 24px;
+  width: 360px;
+  max-width: calc(100vw - 32px);
+  height: 440px;
+  max-height: 70dvh;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  z-index: 950;
+  animation: lsModalIn var(--dur-modal) var(--ease-out);
+}
+
+.mind_chat_header {
+  padding: 0.9rem 1.1rem;
+  font-weight: 800;
+  font-size: 0.92rem;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--bg-elevated);
+}
+
+.mind_chat_header_title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.mind_chat_dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--pillar-mind);
+}
+
+.mind_chat_header button {
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-pill);
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mind_chat_body {
+  flex: 1;
+  padding: 1rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.mind_chat_empty {
+  padding: 1rem;
+  border-radius: 16px;
+  background: var(--bg-elevated);
+  border: 1px dashed var(--border-default);
+  color: var(--text-muted);
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
+.mind_chat_msg {
+  padding: 0.68rem 0.92rem;
+  border-radius: 18px;
+  font-size: 0.86rem;
+  line-height: 1.48;
+  max-width: 84%;
+  word-wrap: break-word;
+  border: 1px solid var(--border-subtle);
+}
+
+.mind_chat_msg.user {
+  background: var(--pillar-mind-soft);
+  border-color: var(--pillar-mind-border);
+  color: var(--text-primary);
+  align-self: flex-end;
+}
+
+.mind_chat_msg.bot {
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  align-self: flex-start;
+}
+
+.mind_chat_input {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.65rem 0.85rem;
+  border-top: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+}
+
+.mind_chat_input input {
+  flex: 1;
+  min-height: 40px;
+  padding: 0.5rem 0.9rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  font-size: 0.88rem;
+}
+
+.mind_chat_input button {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-pill);
+  background: var(--cta-gradient);
+  color: var(--cta-text);
+  border: 1px solid var(--cta-border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.mind_chat_input button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ==========================================================================
+   MODAL CHROME (MentalHealthTestModal + EmotionalPlanModal)
+   ========================================================================== */
+
+.mind_modal_overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--bg-overlay);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  z-index: 1000;
+  animation: lsFadeIn 180ms ease;
+}
+
+.mind_modal_container {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  width: 100%;
+  max-width: 540px;
+  max-height: 90dvh;
+  overflow-y: auto;
+  padding: 1.6rem;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  animation: lsModalIn var(--dur-modal) var(--ease-out);
+}
+
+.mind_modal_container.calm,
+.mind_modal_container.sleep {
+  text-align: center;
+}
+
+.mind_modal_header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  text-align: left;
+}
+
+.mind_modal_header h2,
+.mind_modal_header h3 {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-top: 0.2rem;
+}
+
+.mind_modal_title_row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.mind_modal_title_row h2 {
+  margin-top: 0;
+}
+
+.mind_modal_sub {
+  display: block;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.mind_modal_close_icon {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.mind_quiz_progress_wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.mind_quiz_progress_meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.mind_quiz_progress_bar {
+  height: 6px;
+  background: var(--bg-subtle);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+}
+
+.mind_quiz_progress_bar div {
+  height: 100%;
+  background: var(--pillar-mind);
+  border-radius: var(--radius-pill);
+  transition: width 260ms var(--ease-out);
+}
+
+.mind_modal_question {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1.35;
+}
+
+.mind_modal_options {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.mind_modal_options button {
+  min-height: 48px;
+  padding: 0.75rem 1rem;
+  border-radius: 16px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-align: left;
+}
+
+.mind_opt_index {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .mind_modal_options button:hover {
+    background: var(--pillar-mind-soft);
+    border-color: var(--pillar-mind-border);
+  }
+}
+
+.mind_result_view {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  text-align: center;
+}
+
+.mind_result_label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.mind_modal_score {
+  font-size: 3rem;
+  font-weight: 800;
+  color: var(--pillar-mind);
+  line-height: 1;
+}
+
+.mind_save_banner {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.65rem 0.9rem;
+  border-radius: 14px;
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.mind_save_banner.success {
+  background: var(--pillar-health-soft);
+  color: var(--pillar-health);
+}
+
+.mind_save_banner.error {
+  background: var(--pillar-mind-soft);
+  color: var(--pillar-mind);
+}
+
+.mind_save_banner.neutral {
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+}
+
+.mind_crisis_note {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  text-align: left;
+  padding: 1rem;
+  border-radius: 16px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.mind_crisis_icon {
+  color: var(--status-warning);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.mind_modal_footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.mind_modal_footer.center {
+  justify-content: center;
+}
+
+.mind_modal_instruction {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.mind_timer {
+  position: relative;
+  width: 176px;
+  height: 176px;
+  margin: 0.5rem auto;
+}
+
+.mind_timer svg {
+  transform: rotate(-90deg);
+  width: 100%;
+  height: 100%;
+}
+
+.mind_timer circle {
+  fill: none;
+  stroke-width: 7;
+}
+
+.mind_timer .bg {
+  stroke: var(--bg-subtle);
+}
+
+.mind_timer .progress {
+  stroke: var(--pillar-mind);
+  stroke-linecap: round;
+  stroke-dasharray: 283;
+  transition: stroke-dashoffset 1s linear;
+}
+
+.mind_timer span {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.mind_timer.breathing {
+  animation: lsBreatheCircle 6s ease-in-out infinite;
+}
+
+.mind_timer_controls {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.mind_quote {
+  font-style: italic;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.mind_streak_wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.mind_streak_label {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.mind_streak {
+  display: flex;
+  justify-content: center;
+  gap: 0.45rem;
+}
+
+.mind_streak span {
+  width: 10px;
+  height: 10px;
+  background: var(--bg-subtle);
+  border-radius: 50%;
+}
+
+.mind_streak span.active {
+  background: var(--pillar-mind);
+}
+
+.sleep_orb {
+  width: 148px;
+  height: 148px;
+  border-radius: 50%;
+  margin: 1rem auto;
+  background: radial-gradient(circle, var(--pastel-powder-blush), var(--pastel-soft-blush));
+  border: 1px solid var(--pillar-mind-border);
+  animation: lsBreatheCircle 8s ease-in-out infinite;
+}
+
+/* Modal Gratitude Journal Styles */
+.journal_tabs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.4rem;
+  padding: 0.3rem;
+  background: var(--bg-elevated);
+  border-radius: 14px;
+  border: 1px solid var(--border-subtle);
+}
+
+.journal_tabs button {
+  min-height: 36px;
+  border-radius: 10px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.journal_tabs button.active {
+  background: var(--cta-gradient);
+  color: var(--cta-text);
+}
+
+.journal_saved {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: var(--pillar-health-soft);
+  color: var(--pillar-health);
+  padding: 1rem;
+  border-radius: 16px;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.journal_form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.journal_moods {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.45rem;
+}
+
+.journal_moods button {
+  min-height: 36px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-elevated);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: capitalize;
+  color: var(--text-muted);
+}
+
+.journal_moods button.active {
+  background: var(--pillar-mind-soft);
+  color: var(--pillar-mind);
+  border-color: var(--pillar-mind-border);
+}
+
+.mind_journal_input {
+  width: 100%;
+  border-radius: 16px;
+  border: 1px solid var(--border-subtle);
+  padding: 0.75rem 0.95rem;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+}
+
+textarea.mind_journal_input {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.mind_journal_list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  max-height: 280px;
+  overflow-y: auto;
+}
+
+.mind_journal_empty {
+  text-align: center;
+  padding: 1.25rem;
+  color: var(--text-muted);
+  font-size: 0.86rem;
+}
+
+.mind_journal_item {
+  background: var(--bg-elevated);
+  border-radius: 16px;
+  padding: 0.95rem;
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.mind_journal_item_body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.mind_journal_item_top {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.mind_journal_mood_tag {
+  padding: 0.14rem 0.5rem;
+  border-radius: var(--radius-pill);
+  background: var(--pillar-mind-soft);
+  color: var(--pillar-mind);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.mind_journal_date {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.mind_journal_item p {
+  font-size: 0.86rem;
+  color: var(--text-primary);
+  line-height: 1.5;
+  word-break: break-word;
+}
+
+.mind_journal_item button {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-pill);
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 1020px) {
+  .mind_grid_4,
+  .mind_illustrated_grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  .mind_header_bar .ls-btn {
+    width: 100%;
+  }
+
+  .mind_quick_pacer {
+    padding: 1rem;
+  }
+
+  .mind_pacer_right {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .mind_pacer_right .ls-btn {
+    flex: 1;
+  }
+
+  .mind_grid_4,
+  .mind_illustrated_grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+
+  .mind_ill_card_btn {
+    padding: 0.75rem;
+  }
+
+  .mind_ill_art {
+    height: 82px;
+  }
+
+  .mind_modal_overlay {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  .mind_modal_container {
+    border-radius: 24px 24px 0 0;
+    padding: 1.3rem 1.15rem calc(1.35rem + env(safe-area-inset-bottom, 0px));
+    max-height: 90dvh;
+  }
+
+  .journal_moods {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 370px) {
+  .mind_grid_4,
+  .mind_illustrated_grid {
+    grid-template-columns: 1fr;
+  }
+}

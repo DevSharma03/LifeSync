@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="pastel-pop">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"
+    />
+    <meta name="theme-color" id="theme-color-meta" content="#f8edeb" />
+    <meta name="color-scheme" content="light" />
+    <meta
+      name="description"
+      content="LifeSync — Pastel Pop Personal Life-OS unifying health biometrics, cashflow, focus sprints, private mind modules, and an AI Life Coach."
+    />
+    <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
+    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("lifesync-theme");
+          var valid = ["pastel-pop", "matcha-oat"];
+          var theme = valid.indexOf(saved) !== -1 ? saved : "pastel-pop";
+          document.documentElement.setAttribute("data-theme", theme);
+          var colors = {
+            "pastel-pop": "#f8edeb",
+            "matcha-oat": "#f1efe7",
+          };
+          var meta = document.getElementById("theme-color-meta");
+          if (meta && colors[theme]) meta.setAttribute("content", colors[theme]);
+        } catch (e) {}
+      })();
+    </script>
+    <title>LifeSync — Pastel Pop Personal Life-OS</title>
+  </head>
+  <body>
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <div id="root"></div>
+  </body>
+</html>

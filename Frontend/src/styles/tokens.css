@@ -1,0 +1,198 @@
+/* ==========================================================================
+   LifeSync Design System Tokens — Pastel Pop Personal Life-OS (v3.0)
+   2 Curated Light Wellness Palettes:
+     1. pastel-pop  (Default — Seashell, Warm Peach/Blush, Cornsilk & Sage)
+     2. matcha-oat  (Botanical — Oat Milk, Matcha Sage & Warm Terracotta)
+   ========================================================================== */
+
+:root,
+[data-theme="pastel-pop"] {
+  /* Typography — Plus Jakarta Sans + JetBrains Mono */
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Spacing scale (4px base) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+
+  /* Radii hierarchy */
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+  --radius-pill: 9999px;
+
+  /* Motion curves */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --dur-press: 130ms;
+  --dur-fast: 160ms;
+  --dur-base: 210ms;
+  --dur-modal: 260ms;
+
+  /* Layout */
+  --sidebar-width: 252px;
+  --mobile-nav-height: 68px;
+  --content-max-width: 1180px;
+
+  /* Palette 1: Pastel Pop (Default) */
+  color-scheme: light;
+  --bg-canvas: #f8edeb;          /* seashell */
+  --bg-surface: #ffffff;         /* pure-card */
+  --bg-elevated: #fefae0;        /* cornsilk */
+  --bg-subtle: #ece4db;          /* linen */
+  --bg-glass: rgba(255, 255, 255, 0.9);
+  --bg-canvas-glass: rgba(248, 237, 235, 0.92);
+  --bg-overlay: rgba(28, 25, 23, 0.34);
+
+  /* Pastel Pop Tinted Surfaces */
+  --pastel-peach-glow: #fec89a;
+  --pastel-powder-blush: #fec5bb;
+  --pastel-soft-blush: #fae1dd;
+  --pastel-papaya: #faedcd;
+  --pastel-cornsilk: #fefae0;
+  --pastel-beige: #e9edc9;
+  --pastel-tea-green: #ccd5ae;
+  --pastel-sky-mist: #e0f2fe;
+  --pastel-alabaster: #d8e2dc;
+  --pastel-linen: #ece4db;
+  --pastel-bronze: #d4a373;
+
+  /* Primary CTA & Brand Gradients */
+  --cta-gradient: linear-gradient(135deg, #fec89a 0%, #fec5bb 100%);
+  --cta-text: #1c1917;
+  --cta-border: rgba(28, 25, 23, 0.12);
+  --profile-card-gradient: linear-gradient(90deg, rgba(250, 225, 221, 0.85) 0%, rgba(250, 237, 205, 0.88) 100%);
+
+  --border-subtle: rgba(28, 25, 23, 0.08);
+  --border-default: rgba(28, 25, 23, 0.13);
+  --border-strong: rgba(28, 25, 23, 0.24);
+
+  --text-primary: #1c1917;
+  --text-secondary: #57514c;
+  --text-muted: #6b6560;
+
+  --accent: #8c5a32;             /* bronze-deep */
+  --accent-hover: #734826;
+  --accent-soft: #faedcd;        /* papaya-whip */
+  --accent-border: rgba(212, 163, 115, 0.48);
+  --accent-contrast: #ffffff;
+  --ring-primary: #d4a373;
+
+  /* 4 Semantic Pillar Accents (WCAG AA on Light Pastel Surfaces) */
+  --pillar-health: #1f6e4a;
+  --pillar-health-soft: #e9edc9;
+  --pillar-health-border: #ccd5ae;
+
+  --pillar-finance: #8c5a32;
+  --pillar-finance-soft: #faedcd;
+  --pillar-finance-border: rgba(212, 163, 115, 0.45);
+
+  --pillar-productivity: #0369a1;
+  --pillar-productivity-soft: #e0f2fe;
+  --pillar-productivity-border: rgba(3, 105, 161, 0.26);
+
+  --pillar-mind: #9d3b4c;
+  --pillar-mind-soft: #fae1dd;
+  --pillar-mind-border: #fec5bb;
+
+  /* Semantic Status */
+  --status-success: #1f6e4a;
+  --status-success-soft: #e9edc9;
+  --status-warning: #b45309;
+  --status-warning-soft: #faedcd;
+  --status-danger: #be123c;
+  --status-danger-soft: #fae1dd;
+  --status-info: #0369a1;
+  --status-info-soft: #e0f2fe;
+
+  /* Shadows */
+  --shadow-sm: 0 12px 32px -12px rgba(28, 25, 23, 0.08);
+  --shadow-md: 0 16px 38px -14px rgba(28, 25, 23, 0.12);
+  --shadow-lg: 0 24px 60px -16px rgba(28, 25, 23, 0.18);
+  --focus-ring: 0 0 0 2px var(--bg-canvas), 0 0 0 4px #d4a373;
+}
+
+/* Palette 2: Matcha Oat (Calm Botanical Light) */
+[data-theme="matcha-oat"] {
+  color-scheme: light;
+  --bg-canvas: #f1efe7;
+  --bg-surface: #ffffff;
+  --bg-elevated: #f7f5ed;
+  --bg-subtle: #e4dfd2;
+  --bg-glass: rgba(255, 255, 255, 0.9);
+  --bg-canvas-glass: rgba(241, 239, 231, 0.92);
+  --bg-overlay: rgba(26, 32, 25, 0.36);
+
+  --pastel-peach-glow: #cfe0bc;
+  --pastel-powder-blush: #e4ecd8;
+  --pastel-soft-blush: #f3e3df;
+  --pastel-papaya: #f4ebd2;
+  --pastel-cornsilk: #f7f5ed;
+  --pastel-beige: #e3ecd6;
+  --pastel-tea-green: #b9cfa9;
+  --pastel-sky-mist: #dfeef2;
+  --pastel-alabaster: #dce6dc;
+  --pastel-linen: #e4dfd2;
+  --pastel-bronze: #3f7344;
+
+  --cta-gradient: linear-gradient(135deg, #c5d8b2 0%, #e4ecd8 100%);
+  --cta-text: #1b241a;
+  --cta-border: rgba(29, 36, 28, 0.14);
+  --profile-card-gradient: linear-gradient(90deg, rgba(227, 236, 214, 0.88) 0%, rgba(244, 235, 210, 0.88) 100%);
+
+  --border-subtle: rgba(29, 36, 28, 0.08);
+  --border-default: rgba(29, 36, 28, 0.14);
+  --border-strong: rgba(29, 36, 28, 0.25);
+
+  --text-primary: #1b241a;
+  --text-secondary: #4a5649;
+  --text-muted: #6c776b;
+
+  --accent: #2f6f4e;
+  --accent-hover: #24573d;
+  --accent-soft: #e3ecd6;
+  --accent-border: rgba(47, 111, 78, 0.3);
+  --accent-contrast: #ffffff;
+  --ring-primary: #3f7344;
+
+  --pillar-health: #2f6f4e;
+  --pillar-health-soft: #e3ecd6;
+  --pillar-health-border: #b9cfa9;
+
+  --pillar-finance: #9a582a;
+  --pillar-finance-soft: #f4ebd2;
+  --pillar-finance-border: rgba(154, 88, 42, 0.28);
+
+  --pillar-productivity: #1f6478;
+  --pillar-productivity-soft: #dfeef2;
+  --pillar-productivity-border: rgba(31, 100, 120, 0.28);
+
+  --pillar-mind: #a33e55;
+  --pillar-mind-soft: #f3e3df;
+  --pillar-mind-border: rgba(163, 62, 85, 0.25);
+
+  --status-success: #2f6f4e;
+  --status-success-soft: #e3ecd6;
+  --status-warning: #b35c1e;
+  --status-warning-soft: #f4ebd2;
+  --status-danger: #c03939;
+  --status-danger-soft: #f3e3df;
+  --status-info: #1f6478;
+  --status-info-soft: #dfeef2;
+
+  --shadow-sm: 0 12px 28px -12px rgba(29, 36, 28, 0.08);
+  --shadow-md: 0 16px 36px -14px rgba(29, 36, 28, 0.12);
+  --shadow-lg: 0 24px 52px -16px rgba(29, 36, 28, 0.18);
+  --focus-ring: 0 0 0 2px var(--bg-canvas), 0 0 0 4px #3f7344;
+}

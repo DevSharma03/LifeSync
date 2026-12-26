@@ -1,0 +1,311 @@
+/* ==========================================================================
+   Menstrual Cycle Tracker Modal
+   ========================================================================== */
+
+.menstrual_overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--bg-overlay);
+  backdrop-filter: blur(8px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: var(--space-4);
+  z-index: 1000;
+  animation: lsFadeIn 180ms ease;
+}
+
+.menstrual_modal {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6);
+  width: 100%;
+  max-width: 640px;
+  max-height: 90dvh;
+  overflow-y: auto;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  animation: lsModalIn var(--dur-modal) var(--ease-out);
+}
+
+/* ================= HEADER ================= */
+.menstrual_header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.menstrual_header_left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.menstrual_icon_tile {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  background: var(--pillar-mind-soft);
+  color: var(--pillar-mind);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.menstrual_header h3 {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.15rem;
+}
+
+.menstrual_saved_pill {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.menstrual_close_btn {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .menstrual_close_btn:hover {
+    background: var(--bg-elevated);
+    color: var(--text-primary);
+  }
+}
+
+/* ================= ONBOARDING ================= */
+.menstrual_onboard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.menstrual_step_meta {
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--pillar-mind);
+}
+
+.menstrual_question h4 {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.menstrual_options {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.menstrual_option {
+  min-height: 46px;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-default);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-align: left;
+  transition: transform var(--dur-press) var(--ease-out),
+    background-color var(--dur-fast) ease, border-color var(--dur-fast) ease;
+}
+
+.menstrual_option:active {
+  transform: scale(0.98);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .menstrual_option:hover {
+    background: var(--pillar-mind-soft);
+    border-color: color-mix(in srgb, var(--pillar-mind) 45%, transparent);
+  }
+}
+
+/* ================= FORM ================= */
+.menstrual_form.modern {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.menstrual_field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.menstrual_form label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.menstrual_form input {
+  width: 100%;
+  min-height: 42px;
+  padding: 0.55rem 0.75rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-default);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  font-size: 0.9rem;
+}
+
+.menstrual_save {
+  grid-column: 1 / -1;
+  min-height: 44px;
+  padding: 0.7rem 1rem;
+  border-radius: var(--radius-sm);
+  background: var(--pillar-mind);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.9rem;
+  transition: transform var(--dur-press) var(--ease-out), opacity var(--dur-fast) ease;
+}
+
+.menstrual_save:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.menstrual_save:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ================= INSIGHTS ================= */
+.menstrual_insights_cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.menstrual_badge {
+  grid-column: 1 / -1;
+  width: fit-content;
+  padding: 0.28rem 0.75rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.menstrual_badge.good {
+  background: var(--status-success-soft);
+  color: var(--status-success);
+}
+
+.menstrual_badge.bad {
+  background: var(--status-warning-soft);
+  color: var(--status-warning);
+}
+
+.insight_card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.insight_card strong {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.insight_card span {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+/* ================= HISTORY ================= */
+.menstrual_history {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.menstrual_history h4 {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.menstrual_history_list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.menstrual_history_row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.55rem 0.8rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.menstrual_history_row strong {
+  color: var(--pillar-mind);
+}
+
+.menstrual_empty {
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  border: 1px dashed var(--border-default);
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+@media (max-width: 640px) {
+  .menstrual_overlay {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  .menstrual_modal {
+    border-radius: 24px 24px 0 0;
+    padding: 1.3rem 1.15rem calc(1.35rem + env(safe-area-inset-bottom, 0px));
+    max-height: 90dvh;
+  }
+
+  .menstrual_form.modern,
+  .menstrual_insights_cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menstrual_overlay,
+  .menstrual_modal {
+    animation: none;
+  }
+}

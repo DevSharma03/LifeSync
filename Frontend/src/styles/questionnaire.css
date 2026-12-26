@@ -1,0 +1,381 @@
+/* ==========================================================================
+   LifeSync Onboarding Questionnaire — Pastel Pop Guided Flow
+   ========================================================================== */
+
+.questionnaire-container {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  overflow-x: clip;
+}
+
+.q-topbar {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: calc(1rem + env(safe-area-inset-top, 0px)) 1.25rem 0.65rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.q-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.q-brand-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--cta-gradient);
+  color: var(--cta-text);
+  border: 1px solid var(--cta-border);
+}
+
+.q-brand-name {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+
+.q-brand-pill {
+  padding: 0.14rem 0.52rem;
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.q-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.q-step-counter {
+  padding: 0.24rem 0.65rem;
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+/* Stepper & Progress Bar */
+.q-progress-shell {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.q-pillar-stepper {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.q-stage-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.22rem 0.65rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+}
+
+.q-stage-chip.tone-health.is-current,
+.q-stage-chip.tone-health.is-done {
+  background: var(--pillar-health-soft);
+  border-color: var(--pillar-health-border);
+  color: var(--pillar-health);
+}
+
+.q-stage-chip.tone-mind.is-current,
+.q-stage-chip.tone-mind.is-done {
+  background: var(--pillar-mind-soft);
+  border-color: var(--pillar-mind-border);
+  color: var(--pillar-mind);
+}
+
+.q-stage-chip.tone-productivity.is-current,
+.q-stage-chip.tone-productivity.is-done {
+  background: var(--pillar-productivity-soft);
+  border-color: var(--pillar-productivity-border);
+  color: var(--pillar-productivity);
+}
+
+.q-stage-chip.tone-finance.is-current,
+.q-stage-chip.tone-finance.is-done {
+  background: var(--pillar-finance-soft);
+  border-color: var(--pillar-finance-border);
+  color: var(--pillar-finance);
+}
+
+.progress-bar {
+  width: 100%;
+  height: 6px;
+  background: var(--bg-subtle);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  transition: width 260ms var(--ease-out), background-color 220ms ease;
+}
+
+/* Stage */
+.q-stage {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem 1.25rem calc(2.5rem + env(safe-area-inset-bottom, 0px));
+}
+
+@keyframes lsQuestionIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.question-box {
+  width: 100%;
+  max-width: 600px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  padding: 2rem;
+  box-shadow: var(--shadow-md);
+  animation: lsQuestionIn 230ms var(--ease-out) both;
+}
+
+.q-box-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.95rem;
+}
+
+.q-pillar-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.28rem 0.75rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.q-pct-label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.question-box h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 2.6vw, 1.65rem);
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--text-primary);
+  margin-bottom: 1.4rem;
+}
+
+/* Options */
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-bottom: 1.65rem;
+}
+
+.option-btn {
+  width: 100%;
+  min-height: 52px;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  text-align: left;
+  transition: transform var(--dur-press) var(--ease-out), border-color var(--dur-fast) ease,
+    background-color var(--dur-fast) ease;
+}
+
+.option-btn:active {
+  transform: scale(0.985);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .option-btn:hover:not(.selected) {
+    border-color: var(--border-strong);
+    background: var(--bg-subtle);
+  }
+}
+
+.option-btn.selected {
+  background: var(--q-soft, var(--accent-soft));
+  border-color: var(--q-color, var(--accent));
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+.option-key {
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-muted);
+  font-size: 0.76rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.option-btn.selected .option-key {
+  background: var(--q-color, var(--accent));
+  color: #ffffff;
+  border-color: var(--q-color, var(--accent));
+}
+
+.option-label {
+  flex: 1;
+}
+
+.option-check {
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--q-color, var(--accent));
+  flex-shrink: 0;
+}
+
+/* Actions */
+.q-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.q-back-btn,
+.next-btn {
+  min-height: 44px;
+  padding: 0.65rem 1.35rem;
+}
+
+.q-hint {
+  margin-top: 1.15rem;
+  text-align: center;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+@media (max-width: 540px) {
+  .q-topbar,
+  .q-progress-shell {
+    padding-left: 0.95rem;
+    padding-right: 0.95rem;
+  }
+
+  .q-pillar-stepper {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+
+  .q-pillar-stepper::-webkit-scrollbar {
+    display: none;
+  }
+
+  .q-stage-chip {
+    flex-shrink: 0;
+  }
+
+  .q-stage {
+    align-items: flex-start;
+    padding: 1rem 0.95rem calc(1.75rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  .question-box {
+    padding: 1.25rem 1.05rem;
+    border-radius: 22px;
+  }
+
+  .option-btn {
+    min-height: 48px;
+    padding: 0.75rem 0.85rem;
+    font-size: 0.9rem;
+  }
+
+  .q-actions .q-back-btn,
+  .q-actions .next-btn {
+    flex: 1;
+    justify-content: center;
+  }
+
+  .q-hint {
+    display: none;
+  }
+}
+
+@media (max-width: 430px) {
+  .q-brand-pill,
+  .q-topbar-right .ls-theme-chip-short {
+    display: none;
+  }
+
+  .q-topbar-right .ls-theme-chip.compact-chip {
+    padding: 0.28rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .question-box {
+    animation: lsFadeIn 160ms ease both;
+  }
+
+  .option-btn:active {
+    transform: none;
+  }
+}

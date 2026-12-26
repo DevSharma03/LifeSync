@@ -1,0 +1,193 @@
+openapi: 3.0.3
+info:
+  title: LifeSync API
+  version: 1.0.0
+  description: |
+    Express API for LifeSync. All `/api/*` routes except `/api/auth/*` need `Authorization: Bearer <jwt>`.
+    Scores are estimates from models trained on synthetic data, not medical or financial advice.
+servers:
+  - url: http://localhost:5000
+components:
+  securitySchemes:
+    bearer: { type: http, scheme: bearer, bearerFormat: JWT }
+  schemas:
+    Scores:
+      type: object
+      properties:
+        health_score: { type: number }
+        mind_score: { type: number }
+        productivity_score: { type: number }
+        finance_score: { type: number }
+        life_score: { type: number }
+    Error:
+      type: object
+      properties: { message: { type: string } }
+    AuthResult:
+      type: object
+      properties:
+        token: { type: string }
+        user: { type: object, properties: { id: { type: string }, name: { type: string }, email: { type: string } } }
+    Driver:
+      type: object
+      description: One feature that moves a score. impact > 0 lifts the score versus a typical person.
+      properties:
+        feature: { type: string }
+        value: { type: number }
+        typical: { type: number }
+        impact: { type: number }
+    Expense:
+      type: object
+      properties:
+        id: { type: string }
+        title: { type: string }
+        amount: { type: number }
+        category: { type: string }
+        date: { type: string, example: "2026-12-21" }
+  responses:
+    Unauthorized: { description: Missing or invalid token, content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } } }
+security:
+  - bearer: []
+paths:
+  /health:
+    get:
+      summary: Liveness and DB status (503 when MongoDB is down)
+      security: []
+      responses:
+        "200": { description: ok }
+        "503": { description: degraded }
+  /api/auth/register:
+    post:
+      summary: Create an account (rate limited)
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name, email, password]
+              properties:
+                name: { type: string, maxLength: 80 }
+                email: { type: string, format: email }
+                password: { type: string, minLength: 8 }
+      responses:
+        "201": { description: created, content: { application/json: { schema: { $ref: "#/components/schemas/AuthResult" } } } }
+        "400": { description: validation failed or user exists }
+  /api/auth/login:
+    post:
+      summary: Log in
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties: { email: { type: string }, password: { type: string } }
+      responses:
+        "200": { description: ok, content: { application/json: { schema: { $ref: "#/components/schemas/AuthResult" } } } }
+        "400": { description: invalid credentials }
+  /api/auth/demo:
+    post:
+      summary: One-click demo account with seeded data (token valid 1 day, account purged after 24h)
+      security: []
+      responses:
+        "201": { description: created, content: { application/json: { schema: { $ref: "#/components/schemas/AuthResult" } } } }
+        "503": { description: ML service unavailable }
+  /api/users/me:
+    get:
+      summary: Current user
+      responses: { "200": { description: ok }, "401": { $ref: "#/components/responses/Unauthorized" } }
+    delete:
+      summary: Permanently delete the account and all data
+      requestBody:
+        required: true
+        content: { application/json: { schema: { type: object, required: [password], properties: { password: { type: string } } } } }
+      responses: { "200": { description: deleted }, "400": { description: wrong or missing password } }
+  /api/users/export:
+    get:
+      summary: Download everything stored about the caller (JSON)
+      responses: { "200": { description: ok } }
+  /api/lifesync/infer-profile:
+    post:
+      summary: Cold start. Send the 15 questionnaire answers (0-100); builds (or rebuilds) the profile and scores. Tracked data is re-applied.
+      requestBody:
+        required: true
+        content: { application/json: { schema: { type: object, additionalProperties: { type: number, minimum: 0, maximum: 100 } } } }
+      responses:
+        "200": { description: ok, content: { application/json: { schema: { type: object, properties: { success: { type: boolean }, scores: { $ref: "#/components/schemas/Scores" } } } } } }
+        "500": { description: ML service failed }
+  /api/lifesync/dashboard:
+    get:
+      summary: Latest scores (scores is null before the questionnaire is done)
+      responses: { "200": { description: ok } }
+  /api/lifesync/history:
+    get:
+      summary: Daily score snapshots, change since the previous day, and the activity streak
+      parameters: [{ name: days, in: query, schema: { type: integer, default: 30, maximum: 365 } }]
+      responses:
+        "200":
+          description: ok
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  points: { type: array, items: { allOf: [{ $ref: "#/components/schemas/Scores" }, { type: object, properties: { day: { type: string } } }] } }
+                  delta: { nullable: true, allOf: [{ $ref: "#/components/schemas/Scores" }] }
+                  streak: { type: integer, description: Consecutive days with recorded activity }
+  /api/lifesync/explain:
+    get:
+      summary: Why each score is what it is (top 3 drivers per score)
+      responses:
+        "200":
+          description: ok
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  drivers:
+                    type: object
+                    additionalProperties: { type: array, items: { $ref: "#/components/schemas/Driver" } }
+        "404": { description: no profile yet }
+        "503": { description: ML service unavailable }
+  /api/lifesync/profile:
+    get:
+      summary: Stored feature values
+      responses: { "200": { description: ok } }
+  /api/lifesync/update-profile-partial:
+    post:
+      summary: Merge editable features and rescore. Out-of-range values give 400.
+      requestBody:
+        required: true
+        content: { application/json: { schema: { type: object, additionalProperties: { type: number } } } }
+      responses: { "200": { description: ok }, "400": { description: validation failed }, "404": { description: no profile yet } }
+  /api/tracker/{key}:
+    parameters:
+      - { name: key, in: path, required: true, schema: { type: string, enum: [sleep, cycle, journal, fitness, finance, mealplan, mindplan, productivity] } }
+    get:
+      summary: Saved tracker blob
+      responses: { "200": { description: "{ data | null, updatedAt }" }, "400": { description: unknown key } }
+    put:
+      summary: Replace the tracker blob (max 200KB). finance, sleep and productivity also rescore.
+      requestBody:
+        required: true
+        content: { application/json: { schema: { type: object, required: [data], properties: { data: {} } } } }
+      responses: { "200": { description: "{ data, updatedAt, scores? }" }, "413": { description: payload too large } }
+  /api/finance/expenses:
+    get:
+      summary: Expenses, newest first
+      responses: { "200": { description: ok } }
+    post:
+      summary: Log an expense and rescore
+      requestBody:
+        required: true
+        content: { application/json: { schema: { type: object, required: [amount, category], properties: { title: { type: string }, amount: { type: number, minimum: 0 }, category: { type: string }, date: { type: string } } } } }
+      responses: { "201": { description: created }, "400": { description: validation failed } }
+  /api/finance/expenses/{id}:
+    delete:
+      summary: Delete one of your expenses and rescore
+      parameters: [{ name: id, in: path, required: true, schema: { type: string } }]
+      responses: { "200": { description: deleted }, "404": { description: not found } }

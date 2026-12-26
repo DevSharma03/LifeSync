@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /home
+Disallow: /profile
+Disallow: /questions
+Disallow: /completion

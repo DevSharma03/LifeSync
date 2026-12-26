@@ -1,0 +1,1114 @@
+/* ==========================================================================
+   LifeSync Dashboard Home — Pastel Pop Personal Life-OS Bento Architecture
+   ========================================================================== */
+
+.ls-home-page {
+  flex: 1 0 auto;
+  width: 100%;
+}
+
+.ls-home-container {
+  width: 100%;
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* ==========================================================================
+   Top Header: Greeting + Date + Quick Pill Shortcuts
+   ========================================================================== */
+.ls-home-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.ls-home-greeting {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.ls-home-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3vw, 2rem);
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--text-primary);
+  letter-spacing: -0.025em;
+}
+
+.ls-home-subtitle {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.ls-home-shortcuts {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.ls-shortcut-pill {
+  min-height: 38px;
+  padding: 0.5rem 1rem;
+  font-size: 0.84rem;
+}
+
+/* ==========================================================================
+   Shared Bento Card Surface & Badges
+   ========================================================================== */
+.ls-bento-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  padding: 1.45rem 1.5rem;
+  box-shadow: var(--shadow-sm);
+  transition: border-color var(--dur-fast) ease, transform var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) ease;
+}
+
+.ls-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--text-muted);
+}
+
+.ls-status-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.24rem 0.68rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.73rem;
+  font-weight: 700;
+  white-space: nowrap;
+  border: 1px solid var(--border-subtle);
+}
+
+.ls-status-excellent {
+  background: var(--pillar-health-soft);
+  border-color: var(--pillar-health-border);
+  color: var(--pillar-health);
+}
+
+.ls-status-good {
+  background: var(--pastel-papaya);
+  border-color: var(--pillar-finance-border);
+  color: var(--pillar-finance);
+}
+
+.ls-status-moderate {
+  background: var(--status-warning-soft);
+  color: var(--status-warning);
+}
+
+.ls-status-low {
+  background: var(--pillar-mind-soft);
+  border-color: var(--pillar-mind-border);
+  color: var(--pillar-mind);
+}
+
+/* ==========================================================================
+   Aura Coach Pulse Strip (from zip DashboardView)
+   ========================================================================== */
+.ls-pulse-strip {
+  padding: 1rem 1.15rem;
+  display: grid;
+  grid-template-columns: 164px minmax(0, 1fr) auto;
+  gap: 1.15rem;
+  align-items: center;
+}
+
+.ls-pulse-art {
+  position: relative;
+  height: 94px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--pastel-soft-blush), var(--pastel-papaya));
+  border: 1px solid var(--border-subtle);
+  padding: 0.45rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.ls-pulse-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.ls-pulse-ready-pill {
+  position: absolute;
+  bottom: 0.4rem;
+  left: 0.45rem;
+  padding: 0.14rem 0.5rem;
+  border-radius: var(--radius-pill);
+  background: var(--bg-glass);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: var(--pillar-health);
+}
+
+.ls-pulse-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.ls-pulse-eyebrow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.ls-pulse-focus-hint {
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.ls-pulse-quote {
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--text-primary);
+}
+
+.ls-pulse-sub {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.ls-pulse-vibes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.4rem;
+}
+
+.ls-vibe-chip {
+  padding: 0.4rem 0.8rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  white-space: nowrap;
+  transition: transform var(--dur-press) var(--ease-out), background-color var(--dur-fast) ease,
+    color var(--dur-fast) ease, border-color var(--dur-fast) ease;
+}
+
+.ls-vibe-chip:active {
+  transform: scale(0.96);
+}
+
+.ls-vibe-chip.is-active {
+  background: var(--pillar-health-soft);
+  border-color: var(--pillar-health-border);
+  color: var(--pillar-health);
+}
+
+/* ==========================================================================
+   Hero Bento Row: Concentric Score + Momentum Trajectory
+   ========================================================================== */
+.ls-bento-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 5.2fr) minmax(0, 6.8fr);
+  gap: 1.1rem;
+  align-items: stretch;
+}
+
+.ls-bento-hero > :only-child {
+  grid-column: 1 / -1;
+}
+
+.ls-overall-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.15rem;
+}
+
+.ls-overall-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.ls-overall-score-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+.ls-overall-num-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.ls-overall-num {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 3.8vw, 2.85rem);
+  font-weight: 800;
+  line-height: 1.05;
+  color: var(--text-primary);
+  letter-spacing: -0.03em;
+}
+
+.ls-sim-boost-pill {
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--radius-pill);
+  background: var(--pillar-health-soft);
+  border: 1px solid var(--pillar-health-border);
+  color: var(--pillar-health);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.ls-overall-copy {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+  max-width: 34ch;
+}
+
+.ls-concentric-gauge {
+  width: 108px;
+  height: 108px;
+  flex-shrink: 0;
+}
+
+.ls-ring-progress {
+  transition: stroke-dashoffset 450ms var(--ease-out);
+}
+
+/* Habit Simulator Chips */
+.ls-sim-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.ls-sim-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.ls-sim-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.ls-sim-chip {
+  padding: 0.34rem 0.72rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.73rem;
+  font-weight: 700;
+  border: 1px solid var(--border-subtle);
+  white-space: nowrap;
+  transition: transform var(--dur-press) var(--ease-out), box-shadow var(--dur-fast) ease;
+}
+
+.ls-sim-chip:active {
+  transform: scale(0.96);
+}
+
+.ls-sim-chip.tone-health {
+  background: var(--pillar-health-soft);
+  border-color: var(--pillar-health-border);
+  color: var(--pillar-health);
+}
+
+.ls-sim-chip.tone-finance {
+  background: var(--pillar-finance-soft);
+  border-color: var(--pillar-finance-border);
+  color: var(--pillar-finance);
+}
+
+.ls-sim-chip.tone-productivity {
+  background: var(--pillar-productivity-soft);
+  border-color: var(--pillar-productivity-border);
+  color: var(--pillar-productivity);
+}
+
+.ls-sim-chip.tone-mind {
+  background: var(--pillar-mind-soft);
+  border-color: var(--pillar-mind-border);
+  color: var(--pillar-mind);
+}
+
+.ls-sim-chip.is-active {
+  box-shadow: 0 0 0 2px var(--bg-surface), 0 0 0 4px var(--ring-primary);
+}
+
+.ls-overall-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.ls-ring-legend {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.ls-ring-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+}
+
+.ls-ring-legend i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.ls-why-link {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ls-why-link:hover {
+    text-decoration: underline;
+  }
+}
+
+/* ==========================================================================
+   TrendCard (Momentum Trajectory)
+   ========================================================================== */
+.ls-trend-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.95rem;
+}
+
+.ls-trend-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.ls-trend-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.ls-trend-title {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.ls-trend-inspect {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.ls-trend-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.ls-streak-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  padding: 0.28rem 0.68rem;
+  border-radius: var(--radius-pill);
+  background: var(--pillar-health-soft);
+  border: 1px solid var(--pillar-health-border);
+  color: var(--pillar-health);
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.ls-range-pills {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.2rem;
+  border-radius: var(--radius-pill);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+}
+
+.ls-range-btn {
+  padding: 0.22rem 0.6rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.ls-range-btn.is-active {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.ls-trend-nudge {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.ls-trend-chart-wrap {
+  width: 100%;
+  padding: 0.85rem 0.65rem 0.45rem;
+  border-radius: 16px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+}
+
+.ls-trend-svg {
+  width: 100%;
+  height: 118px;
+  display: block;
+  overflow: visible;
+}
+
+.ls-trend-gridline {
+  stroke: var(--border-subtle);
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+}
+
+.ls-trend-empty {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.15rem;
+  border-radius: 16px;
+  background: var(--bg-elevated);
+  border: 1px dashed var(--border-default);
+  color: var(--text-muted);
+  font-size: 0.84rem;
+}
+
+.ls-trend-empty svg {
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.ls-trend-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.ls-delta-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.ls-delta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.22rem 0.6rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.73rem;
+  font-weight: 700;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+}
+
+.ls-delta-label {
+  color: var(--text-muted);
+}
+
+.ls-delta-positive {
+  background: var(--pillar-health-soft);
+  border-color: var(--pillar-health-border);
+}
+
+.ls-delta-positive .ls-delta-val {
+  color: var(--pillar-health);
+}
+
+.ls-delta-negative {
+  background: var(--pillar-mind-soft);
+  border-color: var(--pillar-mind-border);
+}
+
+.ls-delta-negative .ls-delta-val {
+  color: var(--pillar-mind);
+}
+
+.ls-delta-neutral .ls-delta-val {
+  color: var(--text-muted);
+}
+
+.ls-trend-caption {
+  font-size: 0.73rem;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   4 Pillar Telemetry Cards (4-Col Desktop Grid from zip)
+   ========================================================================== */
+.ls-pillar-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.ls-pillar-card {
+  padding: 1.2rem 1.25rem;
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.8rem;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ls-pillar-card:hover {
+    border-color: var(--pillar-border);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+  }
+}
+
+.ls-pillar-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.ls-pillar-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.24rem 0.65rem;
+  border-radius: var(--radius-pill);
+  background: var(--pillar-soft);
+  border: 1px solid var(--pillar-border);
+  color: var(--pillar-color);
+  font-size: 0.73rem;
+  font-weight: 700;
+}
+
+.ls-pillar-big-score {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1;
+}
+
+.ls-pillar-hero-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.ls-pillar-mid {
+  min-width: 0;
+  flex: 1;
+}
+
+.ls-pillar-thumb {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--pillar-soft);
+  border: 1px solid var(--pillar-border);
+  padding: 0.22rem;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ls-pillar-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.ls-pillar-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.ls-pillar-desc {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  margin-top: 0.15rem;
+  line-height: 1.4;
+}
+
+.ls-pillar-spark {
+  width: 100%;
+  height: 34px;
+  display: block;
+}
+
+.ls-pillar-meter {
+  display: flex;
+  flex-direction: column;
+  gap: 0.38rem;
+}
+
+.ls-pillar-meter-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+
+.ls-pillar-pct {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--pillar-color);
+}
+
+.ls-pillar-track {
+  width: 100%;
+  height: 5px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-subtle);
+  overflow: hidden;
+}
+
+.ls-pillar-fill {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--pillar-color);
+  transition: width 520ms var(--ease-out);
+}
+
+.ls-pillar-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.ls-pillar-why-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.ls-pillar-tracker-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.24rem 0.6rem;
+  border-radius: var(--radius-pill);
+  background: var(--pillar-soft);
+  color: var(--pillar-color);
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ls-pillar-why-btn:hover {
+    color: var(--pillar-color);
+  }
+}
+
+/* ==========================================================================
+   Bottom Bento Row: Live Daily Flow + Illustrated Jump Tiles
+   ========================================================================== */
+.ls-bottom-bento {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.1rem;
+  align-items: stretch;
+}
+
+.ls-daily-flow-card,
+.ls-jump-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.9rem;
+}
+
+.ls-flow-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.ls-flow-title {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.ls-flow-sub {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  margin-top: 0.1rem;
+}
+
+.ls-flow-count {
+  padding: 0.22rem 0.62rem;
+  border-radius: var(--radius-pill);
+  background: var(--pillar-health-soft);
+  border: 1px solid var(--pillar-health-border);
+  color: var(--pillar-health);
+  font-size: 0.73rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.ls-flow-empty,
+.ls-flow-empty-box {
+  padding: 0.95rem 1rem;
+  border-radius: 16px;
+  background: var(--bg-elevated);
+  border: 1px dashed var(--border-default);
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.ls-flow-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.ls-flow-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0.68rem 0.85rem;
+  border-radius: 15px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  cursor: pointer;
+  transition: background-color var(--dur-fast) ease;
+}
+
+.ls-flow-row.is-done {
+  background: var(--pillar-health-soft);
+}
+
+.ls-flow-row-left {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.ls-flow-row-left input {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--pillar-health);
+  flex-shrink: 0;
+}
+
+.ls-flow-task-text {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ls-flow-row.is-done .ls-flow-task-text {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+.ls-flow-pill {
+  font-size: 0.7rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.ls-flow-pill.is-done {
+  color: var(--pillar-health);
+}
+
+.ls-flow-pill.prio-high {
+  color: var(--pillar-mind);
+}
+
+.ls-flow-pill.prio-medium {
+  color: var(--pillar-finance);
+}
+
+.ls-flow-pill.prio-low {
+  color: var(--pillar-productivity);
+}
+
+.ls-flow-form {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding-top: 0.25rem;
+}
+
+.ls-flow-form input {
+  flex: 1;
+  min-width: 0;
+  min-height: 38px;
+  padding: 0.45rem 0.9rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.82rem;
+}
+
+.ls-flow-form select {
+  min-height: 38px;
+  padding: 0.4rem 0.65rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.ls-flow-add-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-pill);
+  background: var(--cta-gradient);
+  color: var(--cta-text);
+  border: 1px solid var(--cta-border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Live 41-Signal Telemetry Card */
+.ls-signals-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.9rem;
+}
+
+.ls-signals-edit-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  padding: 0.28rem 0.7rem;
+  border-radius: var(--radius-pill);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.ls-signals-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.ls-signal-tile {
+  padding: 0.85rem 0.9rem;
+  border-radius: 16px;
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.ls-signal-tile.tone-health {
+  background: var(--pillar-health-soft);
+}
+
+.ls-signal-tile.tone-finance {
+  background: var(--pillar-finance-soft);
+}
+
+.ls-signal-tile.tone-productivity {
+  background: var(--pillar-productivity-soft);
+}
+
+.ls-signal-tile.tone-mind {
+  background: var(--pillar-mind-soft);
+}
+
+.ls-signal-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.ls-signal-val {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+@media (max-width: 1120px) {
+  .ls-pillar-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ls-bento-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .ls-pulse-strip {
+    grid-template-columns: 120px minmax(0, 1fr);
+  }
+
+  .ls-pulse-vibes {
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 900px) {
+  .ls-bottom-bento {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .ls-home-shortcuts {
+    width: 100%;
+  }
+
+  .ls-shortcut-pill {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+
+  .ls-pulse-strip {
+    grid-template-columns: 1fr;
+    padding: 1rem;
+    gap: 0.75rem;
+  }
+
+  .ls-pulse-art {
+    display: none;
+  }
+
+  .ls-concentric-gauge {
+    width: 92px;
+    height: 92px;
+  }
+
+  .ls-pillar-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.7rem;
+  }
+
+  .ls-pillar-card {
+    padding: 0.95rem;
+    gap: 0.65rem;
+  }
+
+  .ls-pillar-thumb {
+    width: 40px;
+    height: 40px;
+  }
+
+  .ls-pillar-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.45rem;
+  }
+
+  .ls-pillar-why-btn,
+  .ls-pillar-tracker-link {
+    justify-content: center;
+    min-height: 34px;
+  }
+
+  .ls-signals-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ls-flow-form {
+    flex-wrap: wrap;
+  }
+
+  .ls-flow-form input {
+    flex: 1 1 100%;
+    min-height: 42px;
+  }
+
+  .ls-flow-form select {
+    flex: 1;
+    min-height: 40px;
+  }
+
+  .ls-flow-add-btn {
+    width: 42px;
+    height: 40px;
+  }
+
+  .ls-bento-card {
+    padding: 1.1rem;
+  }
+}
+
+@media (max-width: 370px) {
+  .ls-pillar-grid {
+    grid-template-columns: 1fr;
+  }
+}
